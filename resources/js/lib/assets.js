@@ -1,0 +1,1 @@
+export const AUTH_IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuAx6DD7BWvH1uyKIFOpIv_7iiSjSA2xc5d0_qANDoAmu6ABVvFW5woz4rn49qQHqeNZPOdLiwdzG8jXZes884f-96JXt7fGdILcVjgE5U5BP6N0nXp_jz4HlBwlKJ7oy7zDfP8S43r1QJQFeIZV2BDSNonTgYjvU6p2EsNCeubfWdHinpvFI-0dDZOy1IpJi1wrTH9x07xL5t4eU4s-sCsXQNJga6Gi1Za2twO-dm4';

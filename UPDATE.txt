@@ -1,0 +1,4 @@
+Copy the "album" folder of this zip over your Laravel folder "album" (overwrite), then run: npm run dev  (or npm run build).
+No migration needed.
+Files: app/Http/Controllers/ShareController.php, resources/js/Components/ShareDialog.vue, resources/js/Pages/Guest.vue
+(This update builds on the earlier "share" update: install that one first if you have not.)
