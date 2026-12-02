@@ -38,12 +38,12 @@ async function leave() {
             <div>
                 <Link :href="isOwner ? '/albums' : '/shared'" class="text-sm opacity-80">‹ {{ isOwner ? 'Albums' : 'Shared with Me' }}</Link>
                 <h1 class="break-words text-3xl font-semibold tracking-tight sm:text-4xl">{{ album.name }}</h1>
-                <p class="opacity-90">{{ album.count }} Photo{{ album.count === 1 ? '' : 's' }} · Updated {{ shortDate(album.updatedAt) }}<template v-if="!isOwner"> · Shared by {{ album.owner }} ({{ album.role === 'editor' ? 'Editor' : 'Viewer' }})</template></p>
+                <p class="opacity-90">{{ album.count }} Photo{{ album.count === 1 ? '' : 's' }} · Updated {{ shortDate(album.updatedAt) }}<template v-if="!isOwner"> · Shared by {{ album.owner }} ({{ album.role === 'editor' ? 'Editor' : 'Viewer' }})</template><template v-else-if="album.sharedWith > 0"> · <button type="button" class="underline decoration-white/50 underline-offset-2" @click="sharing = true">Shared with {{ album.sharedWith }} member{{ album.sharedWith === 1 ? '' : 's' }}</button></template></p>
                 <p v-if="album.description" class="mt-1 max-w-xl opacity-80">{{ album.description }}</p>
             </div>
             <div class="relative flex flex-wrap items-center gap-2">
                 <button v-if="isOwner" class="btn !border-white/30 !bg-white/15 !text-white" @click="sharing = true">Share</button>
-                <button v-if="isOwner" class="btn btn-p" @click="emit('open-upload', { albumId: album.id })">+ Add Photos</button>
+                <button v-if="canEdit" class="btn btn-p" @click="emit('open-upload', { albumId: album.id })">+ Add Photos</button>
                 <button class="btn !w-11 !border-white/30 !bg-white/15 !px-0 !text-white" aria-label="More actions" :aria-expanded="more" @click="more = !more">⋯</button>
                 <template v-if="more">
                     <div class="fixed inset-0 z-10" @click="more = false" />

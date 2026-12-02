@@ -13,7 +13,7 @@ use Inertia\Inertia;
 class AlbumController extends Controller
 {
     /** Card data for the albums grid. */
-    public static function albumCard(Album $a, array $counts, array $covers, ?User $viewer = null, array $roles = []): array
+    public static function albumCard(Album $a, array $counts, array $covers, ?User $viewer = null, array $roles = [], array $shares = []): array
     {
         $c = $covers[$a->id] ?? null;
         $mine = !$viewer || $a->user_id === $viewer->id;
@@ -22,6 +22,7 @@ class AlbumController extends Controller
             'count' => (int) ($counts[$a->id] ?? 0), 'updatedAt' => $a->updated_at->toIso8601String(),
             'cover' => $c ? $c->card() : null,
             'mine' => $mine, 'role' => $mine ? 'owner' : ($roles[$a->id] ?? 'viewer'),
+            'sharedWith' => $mine ? (int) ($shares[$a->id] ?? 0) : null,   // how many members this album is shared with
             'ownerName' => optional($a->owner)->name,
         ];
     }
@@ -31,11 +32,18 @@ class AlbumController extends Controller
         return DB::table('album_members')->where('user_id', $u->id)->whereIn('album_id', $albums->pluck('id'))->pluck('role', 'album_id')->all();
     }
 
+    /** album id => number of members it is shared with */
+    public static function shareCounts(Collection $albums): array
+    {
+        return DB::table('album_members')->whereIn('album_id', $albums->pluck('id'))->selectRaw('album_id, count(*) as c')->groupBy('album_id')->pluck('c', 'album_id')->all();
+    }
+
     private function cards(Request $r, Collection $albums): array
     {
         [$counts, $covers] = Album::summaries($albums);
         $roles = self::roles($r->user(), $albums);
-        return $albums->map(fn ($a) => self::albumCard($a, $counts, $covers, $r->user(), $roles))->values()->all();
+        $shares = self::shareCounts($albums);
+        return $albums->map(fn ($a) => self::albumCard($a, $counts, $covers, $r->user(), $roles, $shares))->values()->all();
     }
 
     public function index(Request $r)
@@ -76,6 +84,7 @@ class AlbumController extends Controller
             'id' => $album->id, 'name' => $album->name, 'description' => $album->description, 'role' => $role,
             'canDownload' => $album->canDownload($u), 'owner' => $album->owner->name, 'count' => (int) ($counts[$album->id] ?? 0),
             'updatedAt' => $album->updated_at->toIso8601String(), 'cover' => optional($covers[$album->id] ?? null)->card(),
+            'sharedWith' => $role === 'owner' ? (int) (self::shareCounts(collect([$album]))[$album->id] ?? 0) : null,
         ], 'openShare' => $r->boolean('share') && $role === 'owner']);
     }
 

@@ -36,6 +36,7 @@ onMounted(() => { if (props.showCreate && location.search.includes('new=1')) edi
                 <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface2 shadow-[0_-6px_0_-2px_var(--b),0_-11px_0_-5px_var(--s2)] transition duration-300 group-hover:-translate-y-1" :style="{ backgroundImage: a.cover?.lqip ? `url(${a.cover.lqip})` : 'none', backgroundSize: 'cover' }">
                     <img v-if="a.cover" :src="a.cover.sm" :srcset="`${a.cover.sm} 640w, ${a.cover.md} 1280w`" sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" :alt="a.name" loading="lazy" decoding="async" class="size-full object-cover transition duration-500 group-hover:scale-105" />
                     <span v-if="!a.mine" class="absolute left-2.5 top-2.5 rounded-full bg-black/55 px-2.5 py-0.5 text-xs text-white backdrop-blur">Shared</span>
+                    <span v-else-if="a.sharedWith > 0" class="absolute left-2.5 top-2.5 rounded-full bg-accent px-2.5 py-0.5 text-xs text-white shadow" :title="`Shared with ${a.sharedWith} member${a.sharedWith === 1 ? '' : 's'}`">Shared with {{ a.sharedWith }}</span>
                 </div>
                 <h3 class="mt-3.5 pr-10 text-[17px] font-medium">{{ a.name }}</h3>
                 <p class="pr-10 text-sm text-muted">{{ a.count }} Photo{{ a.count === 1 ? '' : 's' }} · Updated {{ shortDate(a.updatedAt) }}</p>

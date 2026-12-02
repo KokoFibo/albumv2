@@ -37,7 +37,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', esc); off.forEach(
 
 function headerUpload() {
     const m = cur.value.match(/^\/albums\/([^/]+)/);
-    emit('open-upload', { albumId: m && page.props.album?.role === 'owner' ? m[1] : undefined });
+    emit('open-upload', { albumId: m && ['owner', 'editor'].includes(page.props.album?.role) ? m[1] : undefined });
 }
 const signOut = () => router.post('/logout');
 </script>
