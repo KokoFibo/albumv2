@@ -1,2 +1,9 @@
-Copy the "album" folder over your Laravel folder "album", then run: npm run dev (or npm run build). No migration.
-Files: resources/js/Layouts/AppLayout.vue, resources/js/Pages/Albums/Show.vue
+Copy the "album" folder of this zip over your Laravel folder "album" (overwrite), then run: npm run build   (php artisan route:clear too)
+No migration.
+
+Files: public/favicon.ico, favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png, sw.js,
+       public/icons/icon-192.png, icon-512.png, icon-maskable-512.png,
+       resources/views/app.blade.php, routes/web.php
+Optional clean-up: delete public/icons/apple-touch-icon.png (the old one, no longer used).
+Needs the earlier PWA update to be installed.
+Browsers keep favicons for a long time: reload with Ctrl+F5, and re-install the app if the home-screen icon stays old.

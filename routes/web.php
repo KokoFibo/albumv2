@@ -23,6 +23,19 @@ Route::middleware('guest')->group(function () {
     Route::post('/accept-invitation', [AuthController::class, 'acceptInvite'])->middleware('throttle:10,1');
 });
 
+// ---- installable app (PWA): manifest. The service worker itself is public/sw.js
+Route::get('/manifest.webmanifest', fn () => response()->json([
+    'id' => '/', 'name' => config('app.name', 'Album'), 'short_name' => 'Album', 'description' => 'Your private photo album.',
+    'start_url' => '/', 'scope' => '/', 'display' => 'standalone', 'orientation' => 'any',
+    'background_color' => '#F7FAF9', 'theme_color' => '#14161B',
+    'icons' => [
+        ['src' => '/icons/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+        ['src' => '/icons/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
+        ['src' => '/icons/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+    ],
+    'shortcuts' => [['name' => 'Photos', 'url' => '/photos'], ['name' => 'Albums', 'url' => '/albums']],
+], 200, ['Content-Type' => 'application/manifest+json', 'Cache-Control' => 'public, max-age=3600'], JSON_UNESCAPED_SLASHES));
+
 // ---- public: guest links (the token sits after # in the address, so it never reaches server logs)
 Route::get('/s', [GuestController::class, 'page']);
 Route::post('/guest/open', [GuestController::class, 'open'])->middleware('throttle:60,1');
